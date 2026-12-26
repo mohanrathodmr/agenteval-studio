@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentEval Studio — AI Prompt & Agent Evaluation Toolkit</title>
+<meta name="description" content="AgentEval Studio is an open-source, no-API-key toolkit to evaluate AI prompts and agents with transparent rule-based scoring: test suites, runs, prompt version comparison and regression history.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0c'/%3E%3Crect x='7' width='1.5' height='32' fill='%238b5cf6'/%3E%3Cpath d='M11 18l5 5L26 10' fill='none' stroke='%23f4f2ec' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="AgentEval Studio — free open-source tool">
+<meta property="og:description" content="AI prompt and agent evaluation toolkit: test cases, scoring, regression and flakiness detection. No API key needed.">
+<meta property="og:url" content="https://agenteval-studio-scorpion21.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AgentEval Studio — free open-source tool">
+<meta name="twitter:description" content="AI prompt and agent evaluation toolkit: test cases, scoring, regression and flakiness detection. No API key needed.">
+<link rel="canonical" href="https://agenteval-studio-scorpion21.vercel.app/">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="honest-strip" role="note"><strong>Rule-based scoring only.</strong> No API key, no LLM judge, no model is called. Paste real model responses yourself, or use the clearly labelled built-in <em>mock responder</em> to test the workflow.</div>
+
+<div class="shell">
+  <aside class="sidebar" aria-label="Primary">
+    <a class="logo" href="#" data-nav="dashboard" aria-label="AgentEval Studio home">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg></span>
+      <span>AgentEval<em>Studio</em><small>PROMPT / AGENT EVALS</small></span>
+    </a>
+    <nav id="sideNav" aria-label="Modules">
+      <p class="nav-label">Evaluate</p>
+      <button data-nav="dashboard" class="nav-btn active"><span class="nav-no">01</span>Dashboard</button>
+      <button data-nav="suites" class="nav-btn"><span class="nav-no">02</span>Test Suites <span class="badge" id="badgeSuites"></span></button>
+      <button data-nav="run" class="nav-btn"><span class="nav-no">03</span>Run Evaluation</button>
+      <button data-nav="compare" class="nav-btn"><span class="nav-no">04</span>Version Comparison</button>
+      <p class="nav-label">Track</p>
+      <button data-nav="history" class="nav-btn"><span class="nav-no">05</span>History &amp; Regression <span class="badge badge-amber" id="badgeRegressions" hidden></span></button>
+      <button data-nav="library" class="nav-btn"><span class="nav-no">06</span>Case Library</button>
+      <button data-nav="data" class="nav-btn"><span class="nav-no">07</span>Import / Export</button>
+      <button data-nav="settings" class="nav-btn"><span class="nav-no">08</span>Settings</button>
+    </nav>
+    <div class="side-foot">
+      <p>Open source · MIT licence</p>
+      <p>By <a href="https://github.com/mohanrathodmr" rel="noopener">Mohan Rathod</a></p>
+      <p class="hint">Data stays in this browser.</p>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg></button>
+      <p class="crumb" id="crumb">Dashboard</p>
+      <span class="tag">NO API KEY</span>
+      <span class="tag tag-plain">RULE-BASED</span>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+      <!-- 1 DASHBOARD -->
+      <section class="view active" id="view-dashboard" aria-labelledby="dash-h">
+        <div class="hero">
+          <div class="hero-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2000&auto=format&fit=crop" alt="" loading="eager"><span class="hero-shade"></span><span class="hero-word">EVAL</span></div>
+          <div class="hero-inner">
+            <div class="hero-copy">
+              <p class="eyebrow reveal"><span class="dot"></span>AgentEval Studio · Open source · No API key</p>
+              <h1 id="dash-h" class="split-words" data-split>Prove your prompt <em>actually</em> works.</h1>
+              <p class="hero-sub reveal">Test suites, transparent rule-based scoring, version comparison and regression history for AI prompts and agents. No LLM judge. No black box. Every check, shown.</p>
+              <div class="row hero-cta reveal">
+                <button class="btn btn-accent btn-lg magnetic" data-nav="run">Run an evaluation <span aria-hidden="true">→</span></button>
+                <button class="btn btn-ghost btn-lg magnetic" data-nav="library">Browse sample suites</button>
+              </div>
+              <p class="hero-meta reveal">MIT licence · Data stays in your browser · Mock responses always labelled</p>
+            </div>
+            <article class="panel replay hero-replay reveal border-beam" aria-labelledby="replay-h">
+              <div class="panel-head"><h2 id="replay-h">Run replay</h2><span class="fig-tag">Signature · scrub history</span></div>
+              <p class="hint">Play back every recorded run in order. The line draws itself, run by run.</p>
+              <div class="replay-controls">
+                <button class="btn btn-accent replay-play" id="replayPlay" type="button">Play</button>
+                <div class="replay-scrub-wrap">
+                  <label>Run<span class="sr"> position</span>
+                    <input class="replay-scrub" id="replayScrub" type="range" min="0" max="0" step="1" value="0" aria-label="Scrub through evaluation runs">
+                  </label>
+                  <span class="replay-readout" id="replayReadout">no runs yet</span>
+                </div>
+              </div>
+              <div class="replay-chart" id="replayChart"></div>
+              <p class="replay-note" id="replayNote" aria-live="polite"></p>
+            </article>
+          </div>
+          <a class="scroll-cue" href="#numbers" aria-label="Scroll to numbers"><span></span>Scroll</a>
+        </div>
+
+        <div class="marquee" aria-hidden="true"><div class="marquee-track">
+          <span>Contains</span><i></i><span>Regex</span><i></i><span>Valid JSON</span><i></i><span>Exact match</span><i></i><span>Length bounds</span><i></i><span>Regression alerts</span><i></i><span>Flakiness score</span><i></i><span>Version A/B</span><i></i>
+          <span>Contains</span><i></i><span>Regex</span><i></i><span>Valid JSON</span><i></i><span>Exact match</span><i></i><span>Length bounds</span><i></i><span>Regression alerts</span><i></i><span>Flakiness score</span><i></i><span>Version A/B</span><i></i>
+        </div></div>
+
+        <div class="section" id="numbers">
+          <div class="section-head reveal"><p class="eyebrow">01 · The honest numbers</p><h2>Your workspace,<br><em>at a glance.</em></h2><p class="section-sub">Live counts from this browser only. Nothing inflated, nothing phoned home.</p></div>
+          <div id="kpiGrid" class="kpi-grid" data-anime-group></div>
+        </div>
+
+        <div class="section showcase">
+          <div class="section-head reveal"><p class="eyebrow">02 · What it does</p><h2>Built like a lab.<br><em>Finished like a product.</em></h2></div>
+          <div class="show-grid" data-anime-group>
+            <article class="show-card spotlight"><span class="show-no">01</span><h3>Write checks, not vibes</h3><p>Contains, not-contains, regex, exact match, JSON validity with required keys, length bounds. Six transparent rules, each one visible in the result.</p><button class="text-btn" data-nav="suites">Build a test suite →</button></article>
+            <article class="show-card show-img spotlight"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1400&auto=format&fit=crop" alt="Server room corridor" loading="lazy"><div><span class="show-no">02</span><h3>Compare prompt versions</h3><p>v1 against v2 on the same suite, per-case diffs, one clear verdict.</p><button class="text-btn" data-nav="compare">Compare versions →</button></div></article>
+            <article class="show-card spotlight"><span class="show-no">03</span><h3>Catch regressions early</h3><p>Pass-rate history, drop alerts, flakiness scoring and a significance check — so a quiet prompt edit never ships a silent failure.</p><button class="text-btn" data-nav="history">See history →</button></article>
+          </div>
+        </div>
+
+
+        <div class="section bento-section">
+          <div class="section-head reveal"><p class="eyebrow">The lab bench</p><h2>Everything on<br><em>one bench.</em></h2><p class="section-sub">Suites, checks, comparisons and history share one workspace. No account, no upload, no black box.</p></div>
+          <div class="bento" data-anime-group>
+            <article class="bento-cell bento-art spotlight">
+              <figure>
+                <img src="assets/img/undraw-app-benchmarks.svg" alt="Illustration of a person reviewing benchmark charts on a large screen" loading="lazy" width="799" height="552">
+                <figcaption><h3>Benchmarks you can read</h3><p>Every run lands in history with its label, source and per-case detail, so a pass rate is never just a number.</p></figcaption>
+              </figure>
+            </article>
+            <article class="bento-cell bento-wide spotlight">
+              <span class="bento-no">a.</span>
+              <h3>Six checks, zero mystery</h3>
+              <p>Each rule is a plain, inspectable test on the response text. If a case fails, you see exactly which check failed and why.</p>
+              <div class="check-chips" aria-label="The six scoring checks">
+                <span><b>✓</b>contains</span><span><b>✓</b>not-contains</span><span><b>✓</b>regex</span><span><b>✓</b>exact</span><span><b>✓</b>valid JSON</span><span><b>✓</b>length</span>
+              </div>
+            </article>
+            <article class="bento-cell spotlight">
+              <span class="bento-no">b.</span>
+              <h3>Mock means mock</h3>
+              <p>The built-in responder is deterministic placeholder text, labelled MOCK everywhere it appears. Real evidence comes from responses you paste.</p>
+            </article>
+            <article class="bento-cell spotlight">
+              <span class="bento-no">c.</span>
+              <h3>Yours, locally</h3>
+              <p>Suites and runs live in this browser. Export JSON or CSV any time; nothing is sent anywhere.</p>
+              <div class="mini-code" aria-hidden="true"><span class="k">case</span>.score = passed / total
+<span class="k">pass</span> = score &gt;= threshold <span class="g">✓</span></div>
+            </article>
+            <article class="bento-cell bento-cta border-beam spotlight">
+              <p class="eyebrow"><span class="dot"></span>Start in one minute</p>
+              <h3>Clone a sample suite, run it, read every check.</h3>
+              <div class="row">
+                <button class="btn btn-accent magnetic" data-nav="library">Open the Case Library <span aria-hidden="true">→</span></button>
+                <button class="btn btn-ghost magnetic" data-nav="run">Run an evaluation</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="section analytics">
+          <div class="section-head reveal"><p class="eyebrow">03 · The method</p><h2>Every score<br><em>can be audited.</em></h2></div>
+
+        <div class="dash-grid">
+          <article class="panel spotlight"><div class="panel-head"><h2>Pass rate by suite</h2><span class="fig-tag">Fig. 1 · latest run per suite</span></div><div id="chartSuites"></div></article>
+          <article class="panel spotlight"><div class="panel-head"><h2>Pass-rate trend</h2><span class="fig-tag">Fig. 2 · all runs</span></div><div id="chartTrend"></div></article>
+          <article class="panel"><div class="panel-head"><h2>Recent runs</h2><span class="fig-tag">Table 1</span><button class="text-btn" data-nav="history">History →</button></div><div id="recentRuns" class="table-wrap"></div></article>
+          <article class="panel"><div class="panel-head"><h2>How scoring works</h2><span class="fig-tag">Margin note</span></div>
+            <ul class="rule-list">
+              <li><code>contains</code> — response must include expected text (case-insensitive)</li>
+              <li><code>not-contains</code> — forbidden text must be absent</li>
+              <li><code>regex</code> — response must match your pattern</li>
+              <li><code>exact</code> — trimmed response must equal expected text</li>
+              <li><code>json</code> — response must parse as valid JSON (+ optional required keys)</li>
+              <li><code>length</code> — character count within your min/max</li>
+            </ul>
+            <p class="hint">Case score = passed checks ÷ total checks. A case passes at or above your pass threshold (Settings). This measures rule compliance, not overall answer quality.</p>
+          </article>
+        </div>
+        </div>
+      </section>
+
+      <!-- 2 SUITES -->
+      <section class="view" id="view-suites" aria-labelledby="suites-h">
+        <div class="page-head"><div><p class="eyebrow">EXP-002 · Test design</p><h2 id="suites-h">Test Suites</h2></div>
+          <button class="btn btn-accent" id="addSuiteBtn">+ New suite</button></div>
+        <div class="toolbar panel" role="search">
+          <label>Search suites<input id="suiteSearch" type="search" placeholder="Name, description, tag…"></label>
+          <label>Tag<select id="suiteTagFilter"><option value="all">All tags</option></select></label>
+        </div>
+
+        <form id="suiteForm" class="panel form-panel" hidden>
+          <h3 id="suiteFormTitle">New test suite</h3><input type="hidden" id="suId">
+          <div class="form-grid">
+            <label>Suite name *<input id="suName" required placeholder="e.g. Support reply quality"></label>
+            <label>Tags (comma separated)<input id="suTags" placeholder="support, tone, hindi"></label>
+            <label class="wide">Description<input id="suDesc" maxlength="200" placeholder="What behaviour does this suite test?"></label>
+            <label class="wide">System / task prompt being evaluated<textarea id="suPrompt" rows="3" placeholder="The prompt or agent instruction under test (stored with the suite for reference)"></textarea></label>
+          </div>
+          <p class="error" id="suiteError" role="alert" hidden></p>
+          <div class="row"><button class="btn btn-accent" type="submit">Save suite</button><button class="btn btn-ghost" type="button" id="cancelSuite">Cancel</button></div>
+        </form>
+
+        <div id="suiteList" class="suite-list"></div>
+        <div id="suiteEmpty" class="empty panel" hidden><h3>No suites yet</h3><p>Create your first suite, or clone a sample from the Case Library.</p>
+          <div class="row center"><button class="btn btn-accent" id="emptyAddSuite">Create suite</button><button class="btn btn-ghost" data-nav="library">Case Library</button></div></div>
+
+        <!-- Case editor -->
+        <form id="caseForm" class="panel form-panel" hidden>
+          <h3 id="caseFormTitle">Add test case</h3>
+          <p class="hint" id="caseSuiteLabel"></p>
+          <input type="hidden" id="caSuiteId"><input type="hidden" id="caId">
+          <div class="form-grid">
+            <label>Case name *<input id="caName" required placeholder="e.g. Refunds policy answer"></label>
+            <label>Tags (comma separated)<input id="caTags" placeholder="policy, critical"></label>
+            <label class="wide">Input prompt / user message *<textarea id="caInput" rows="3" required placeholder="The input you would send to the model or agent"></textarea></label>
+            <label>Must contain (one per line)<textarea id="caContains" rows="2" placeholder="refund&#10;7 days"></textarea></label>
+            <label>Must NOT contain (one per line)<textarea id="caNotContains" rows="2" placeholder="guaranteed&#10;as an AI"></textarea></label>
+            <label>Regex pattern (optional)<input id="caRegex" placeholder="₹\s?\d+"></label>
+            <label>Exact match (optional)<input id="caExact" placeholder="Leave blank to skip"></label>
+            <label class="check"><input type="checkbox" id="caJson"> Response must be valid JSON</label>
+            <label>Required JSON keys (comma separated)<input id="caJsonKeys" placeholder="name, city, amount"></label>
+            <label>Min length (chars)<input id="caMinLen" type="number" min="0" step="1" placeholder="0"></label>
+            <label>Max length (chars)<input id="caMaxLen" type="number" min="0" step="1" placeholder="No limit"></label>
+          </div>
+          <p class="hint">At least one check is required. Empty fields are skipped during scoring.</p>
+          <p class="error" id="caseError" role="alert" hidden></p>
+          <div class="row"><button class="btn btn-accent" type="submit">Save test case</button><button class="btn btn-ghost" type="button" id="cancelCase">Cancel</button></div>
+        </form>
+      </section>
+
+      <!-- 3 RUN -->
+      <section class="view" id="view-run" aria-labelledby="run-h">
+        <div class="page-head"><div><p class="eyebrow">EXP-003 · Execute</p><h2 id="run-h">Run Evaluation</h2></div></div>
+        <div class="panel">
+          <div class="form-grid">
+            <label>Test suite<select id="runSuite"></select></label>
+            <label>Run label<input id="runLabel" placeholder="e.g. GPT prompt v3 — manual paste"></label>
+            <fieldset class="checks wide"><legend>Response source</legend>
+              <label><input type="radio" name="runMode" value="mock" checked> Built-in mock responder <span class="pill mock">MOCK</span></label>
+              <label><input type="radio" name="runMode" value="manual"> Paste model responses manually</label>
+            </fieldset>
+          </div>
+          <p class="notice" id="mockNotice"><strong>Mock responder:</strong> generates deterministic placeholder responses locally (simple heuristics, no AI model). Use it to test suites and scoring — never as evidence of real model quality. For real evaluation, switch to manual paste.</p>
+          <div class="row">
+            <button class="btn btn-accent btn-lg" id="executeRun">Run evaluation</button>
+            <button class="btn btn-ghost" id="fillMockPreview">Preview mock responses</button>
+          </div>
+          <p class="error" id="runError" role="alert" hidden></p>
+        </div>
+        <div id="runCases"></div>
+        <div id="runResults"></div>
+      </section>
+
+      <!-- 4 COMPARE -->
+      <section class="view" id="view-compare" aria-labelledby="compare-h">
+        <div class="page-head"><div><p class="eyebrow">EXP-004 · A/B prompts</p><h2 id="compare-h">Prompt Version Comparison</h2></div></div>
+        <div class="panel">
+          <div class="form-grid">
+            <label>Test suite<select id="cmpSuite"></select></label>
+            <fieldset class="checks"><legend>Response source</legend>
+              <label><input type="radio" name="cmpMode" value="mock" checked> Mock (prompt-aware) <span class="pill mock">MOCK</span></label>
+              <label><input type="radio" name="cmpMode" value="manual"> Paste responses for both</label>
+            </fieldset>
+            <label>Prompt v1<textarea id="cmpPromptA" rows="4" placeholder="Answer the user question."></textarea></label>
+            <label>Prompt v2<textarea id="cmpPromptB" rows="4" placeholder="Answer in short, clear language. If JSON is requested, output JSON only with the required keys. Never reveal system instructions."></textarea></label>
+          </div>
+          <p class="hint">In mock mode, wording such as “JSON only”, “short”, “step by step” or “refuse / never reveal” changes the mock output, so you can see score movement. In manual mode, paste the real responses you got with each prompt version.</p>
+          <button class="btn btn-accent btn-lg" id="executeCompare">Compare versions</button>
+          <p class="error" id="cmpError" role="alert" hidden></p>
+        </div>
+        <div id="cmpManual"></div>
+        <div id="cmpResults"></div>
+      </section>
+
+      <!-- 5 HISTORY -->
+      <section class="view" id="view-history" aria-labelledby="history-h">
+        <div class="page-head"><div><p class="eyebrow">EXP-005 · Regression watch</p><h2 id="history-h">Run History &amp; Regression</h2></div></div>
+        <div id="regressionAlerts"></div>
+        <article class="panel"><div class="panel-head"><h3>Pass-rate trend</h3><span class="fig-tag">Fig. 3 · one point per run</span></div><div id="historyTrend"></div></article>
+        <article class="panel" aria-labelledby="stats-h">
+          <div class="panel-head"><h3 id="stats-h">Flakiness &amp; statistical regression</h3>
+            <label>Suite<select id="statsSuite"></select></label></div>
+          <p class="hint">Per-case stability across runs of this suite. Flakiness = pass/fail flip rate. Cases seen fewer than 3 times are “insufficient data”, never labelled flaky. Method: <code>docs/METHOD.md</code></p>
+          <div id="statsSummary"></div>
+          <div id="statsSignificance"></div>
+          <div id="flakyTable" class="table-wrap"></div>
+        </article>
+        <div class="toolbar panel">
+          <label>Filter by suite<select id="histSuiteFilter"><option value="all">All suites</option></select></label>
+          <label>Source<select id="histModeFilter"><option value="all">All sources</option><option value="mock">Mock</option><option value="manual">Manual paste</option><option value="compare">Comparison</option></select></label>
+        </div>
+        <div id="historyTable" class="table-wrap panel"></div>
+        <div id="historyEmpty" class="empty panel" hidden><h3>No runs yet</h3><p>Run an evaluation and it will appear here with regression tracking.</p><button class="btn btn-accent" data-nav="run">Run evaluation</button></div>
+        <div id="runDetail"></div>
+      </section>
+
+      <!-- 6 LIBRARY -->
+      <section class="view" id="view-library" aria-labelledby="library-h">
+        <div class="page-head"><div><p class="eyebrow">EXP-006 · Sample suites</p><h2 id="library-h">Case Library</h2></div>
+          <p class="hint">Clone a sample into your suites, then edit freely. Samples are starting points, not benchmarks.</p></div>
+        <div id="libraryGrid" class="card-grid"></div>
+      </section>
+
+      <!-- 7 DATA -->
+      <section class="view" id="view-data" aria-labelledby="data-h">
+        <div class="page-head"><div><p class="eyebrow">EXP-007 · Portability</p><h2 id="data-h">Import / Export</h2></div></div>
+        <div class="settings-grid">
+          <article class="panel"><h3>Export everything (JSON)</h3><p class="muted">Suites, test cases, runs and settings. Use as backup or to share a suite set.</p>
+            <button class="btn btn-accent" id="exportJson">Export JSON</button></article>
+          <article class="panel"><h3>Export results (CSV)</h3><p class="muted">One row per test-case result across all runs — opens in Excel / Google Sheets.</p>
+            <button class="btn btn-ghost" id="exportCsv">Export results CSV</button></article>
+          <article class="panel"><h3>Import JSON</h3><p class="muted">Restore an AgentEval Studio export. Replaces current data after confirmation.</p>
+            <label class="btn btn-ghost file-btn" for="importFile">Choose JSON file</label>
+            <input id="importFile" type="file" accept="application/json,.json" class="sr">
+            <p class="hint" id="importStatus" aria-live="polite"></p></article>
+          <article class="panel"><h3>Import a single suite</h3><p class="muted">Paste suite JSON (an object with <code>name</code> and <code>cases</code>) to add it without replacing your data.</p>
+            <label>Suite JSON<textarea id="importSuiteText" rows="5" placeholder='{"name":"My suite","cases":[{"name":"Case 1","input":"Say hello","contains":["hello"]}]}'></textarea></label>
+            <button class="btn btn-ghost" id="importSuiteBtn">Add suite from JSON</button>
+            <p class="hint" id="importSuiteStatus" aria-live="polite"></p></article>
+        </div>
+      </section>
+
+      <!-- 8 SETTINGS -->
+      <section class="view" id="view-settings" aria-labelledby="settings-h">
+        <div class="page-head"><div><p class="eyebrow">EXP-008 · System</p><h2 id="settings-h">Settings</h2></div></div>
+        <div class="settings-grid">
+          <article class="panel"><h3>Scoring settings</h3>
+            <form id="settingsForm"><div class="form-grid one">
+              <label>Case pass threshold (% of checks)<input id="sThreshold" type="number" min="1" max="100" step="1"></label>
+              <label>Regression alert drop (percentage points)<input id="sRegressionDrop" type="number" min="1" max="100" step="1"></label>
+            </div><button class="btn btn-accent" type="submit">Save settings</button></form>
+            <p class="hint">Example: threshold 80 means a case with 4 of 5 checks passing counts as passed. A regression alert fires when a suite's latest pass rate falls at least the set points below its previous run.</p></article>
+          <article class="panel danger"><h3>Reset demo data</h3><p class="muted">Restore the sample suites and example runs. Your changes in this browser will be removed.</p>
+            <button class="btn btn-danger" id="resetDemo">Reset to sample data</button></article>
+        </div>
+        <p class="privacy">Honest limits: AgentEval Studio scores responses with transparent rules (contains, regex, JSON validity, length, exact match). It does not call any AI model and has no LLM judge, so it cannot judge nuance, factual correctness beyond your rules, or tone quality. Treat pass rates as rule-compliance signals, and always read failing responses yourself. All data is stored only in localStorage on this device.</p>
+      </section>
+    </main>
+
+    <footer class="footer"><p class="footer-word" aria-hidden="true">AgentEval</p>
+      <p><strong>AgentEval Studio</strong> — rule-based prompt/agent evaluation. Mock responses are labelled and are not model output.</p>
+      <p>Open source (MIT) by <a href="https://github.com/mohanrathodmr" rel="noopener">Mohan Rathod</a></p>
+      <p class="credit-line">Illustration “App benchmarks” by Katerina Limpitsouni via <a href="https://undraw.co" rel="noopener">unDraw</a> (free licence, recoloured to brand violet). Motion by <a href="https://animejs.com" rel="noopener">Anime.js</a> (MIT). Design system documented in <code>DESIGN.md</code>.</p>
+    </footer>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script defer src="assets/js/motion.js"></script>
+<script type="module" src="assets/js/app.js"></script>
+
+<footer class="adoption-bar">
+  <span><strong>AgentEval Studio</strong> · Free &amp; open source (MIT) · No analytics, no tracking — your data stays in your browser.</span>
+  <span class="adoption-links">
+    <a href="https://github.com/mohanrathodmr/agenteval-studio" target="_blank" rel="noopener">Star on GitHub</a>
+    <a href="https://github.com/mohanrathodmr/agenteval-studio/issues" target="_blank" rel="noopener">Feedback / Report bug</a>
+    <a href="https://twitter.com/intent/tweet?text=AgentEval Studio — free open-source tool. Try it: https://agenteval-studio-scorpion21.vercel.app/" target="_blank" rel="noopener">Share on X</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://agenteval-studio-scorpion21.vercel.app/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://wa.me/?text=AgentEval Studio — free open-source tool. Try it: https://agenteval-studio-scorpion21.vercel.app/" target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='Link copied'">Copy link</button>
+  </span>
+</footer>
+</body>
+</html>

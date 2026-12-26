@@ -1,0 +1,14 @@
+{
+  "author": "Mohan Rathod",
+  "description": "Open-source AI prompt/agent evaluation toolkit with transparent rule-based scoring. No API key required.",
+  "license": "MIT",
+  "name": "agenteval-studio",
+  "private": true,
+  "scripts": {
+    "check": "node --check assets/js/app.js && node --check assets/js/evaluator.js && node --check assets/js/store.js && node --check assets/js/charts.js && node --check assets/js/utils.js && node --check assets/js/stats.js",
+    "start": "python3 -m http.server 8000",
+    "test": "node --test tests/evaluator.test.mjs tests/stats.test.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

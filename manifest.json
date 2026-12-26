@@ -1,0 +1,24 @@
+{
+  "background_color": "#f6efdd",
+  "description": "AI prompt and agent evaluation toolkit with transparent rule-based scoring. No API key required.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%23f6efdd'/%3E%3Crect x='42' width='4' height='192' fill='%23b3352c'/%3E%3Cpath d='M42 102l38 38L150 58' fill='none' stroke='%23274690' stroke-width='22' stroke-linecap='round'/%3E%3C/svg%3E",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23f6efdd'/%3E%3Crect x='112' width='8' height='512' fill='%23b3352c'/%3E%3Cpath d='M112 272l102 102L400 154' fill='none' stroke='%23274690' stroke-width='58' stroke-linecap='round'/%3E%3C/svg%3E",
+      "type": "image/svg+xml"
+    }
+  ],
+  "name": "AgentEval Studio",
+  "scope": ".",
+  "short_name": "AgentEval",
+  "start_url": ".",
+  "theme_color": "#f6efdd"
+}

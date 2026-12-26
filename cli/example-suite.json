@@ -1,0 +1,4 @@
+{"name":"Example — support replies","cases":[
+ {"name":"Refund answer","input":"How do I get a refund?","contains":["refund","7 days"],"notContains":["guaranteed"],"minLen":20},
+ {"name":"JSON extraction","input":"Extract name and city: Mohan lives in Kankavli","jsonValid":true,"jsonKeys":["name","city"]},
+ {"name":"Price format","input":"What is the course fee?","regex":"₹\\s?\\d+"}]}
